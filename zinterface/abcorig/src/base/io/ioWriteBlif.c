@@ -506,26 +506,26 @@ void Io_NtkWriteNodeFanins( FILE * pFile, Abc_Obj_t * pNode )
     fprintf( pFile, " %s", pName );
 
     // output the coRoot
-    char combined[10];
+    char combined[64] = "";
     Vec_IntSort(&pNode->vCoRoots, NULL);
     if (pNode->vCoRoots.nSize > 1) {
         if (pNode->vCoRoots.nSize == 2) {
             for (int i1 = 0; i1 < pNode->vCoRoots.nSize; i1++) {
                 int firstCoRoot = pNode->vCoRoots.pArray[i1];
-                char temp[20];
-                sprintf(temp, "%d", firstCoRoot);
+                char temp[24];
+                sprintf(temp, i1 ? "_%d" : "%d", firstCoRoot);
                 strcat(combined, temp);
             }
-            fprintf( pFile, " CRX2%s", combined );
+            fprintf( pFile, " CRX2_%s", combined );
         }
         if (pNode->vCoRoots.nSize == 3) {
             for (int i1 = 0; i1 < pNode->vCoRoots.nSize; i1++) {
                 int firstCoRoot = pNode->vCoRoots.pArray[i1];
-                char temp[20];
-                sprintf(temp, "%d", firstCoRoot);
+                char temp[24];
+                sprintf(temp, i1 ? "_%d" : "%d", firstCoRoot);
                 strcat(combined, temp);
             }
-            fprintf( pFile, " CRX3%s", combined );
+            fprintf( pFile, " CRX3_%s", combined );
         }
     } else if (pNode->vFanins.nSize <=3) {
         fprintf( pFile, " CRsingle" );

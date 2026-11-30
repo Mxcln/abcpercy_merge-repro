@@ -9,3 +9,10 @@ nauty/gtools.h
 nauty/makefile
 nauty/nauty.h
 
+
+# Ignore ABC build artifacts
+*.o
+*.d
+zinterface/abcorig/abc
+zinterface/abcorig/arch_flags
+zinterface/abcorig/libabc.a
